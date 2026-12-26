@@ -241,6 +241,17 @@ describe('node-persist ' + pkg.version + ' tests:', async function() {
 			});
 		});
 
+		describe('empty string key', function() {
+			it('should list an item stored under an empty key', async function() {
+				let storage = nodePersist.create({dir: randDir()});
+				await storage.init();
+				await storage.setItem('', 'value');
+
+				assert.deepEqual(await storage.keys(), ['']);
+				assert.deepEqual(await storage.values(), ['value']);
+			});
+		});
+
 		describe('general global operations', function() {
 			let options = {
 				dir: randDir()
