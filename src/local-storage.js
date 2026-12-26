@@ -53,7 +53,7 @@ const sha256 = function (key) {
 };
 
 const isValidStorageFileContent = function (content) {
-	return content && content.key;
+	return content && typeof content.key === 'string';
 };
 
 const isExpired = function (datum) {
